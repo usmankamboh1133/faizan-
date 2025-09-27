@@ -1,0 +1,44 @@
+/* Army Public School - additional theme styles */
+:root {
+  --brand-emerald: #047857;
+  --brand-sky: #0369a1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus outline for accessibility */
+:where(a, button, [role="button"]) :focus-visible,
+:where(a, button, [role="button"]) :focus {
+  outline: 2px solid var(--brand-emerald);
+  outline-offset: 2px;
+}
+
+/* Gallery zoom overlay */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.lightbox-backdrop.open {
+  display: flex;
+}
+
+.lightbox-image {
+  max-width: min(92vw, 1100px);
+  max-height: 86vh;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Utility to hide scrollbar for lightbox on body when open */
+.no-scroll {
+  overflow: hidden;
+}
+
