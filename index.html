@@ -3,285 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Faizan and Zeeshan's Love Story</title>
+  <title>Army Public School</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <style type="text/tailwindcss">
-    @layer components {
-      .beat {
-        animation: beat 1s infinite alternate;
-      }
-      @keyframes beat {
-        to { transform: scale(1.1); }
-      }
-      .float {
-        animation: float 6s ease-in-out infinite;
-      }
-      @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
-      }
-      .heart-shape {
-        clip-path: path('M10,6 Q10,0 15,0 T20,6 Q25,10 15,20 Q5,10 10,6');
-      }
-      .heart-rain {
-        position: absolute;
-        animation: heart-rain linear infinite;
-      }
-      @keyframes heart-rain {
-        0% {
-          transform: translateY(-100vh) rotate(0deg);
-          opacity: 1;
-        }
-        100% {
-          transform: translateY(100vh) rotate(360deg);
-          opacity: 0;
-        }
-      }
-      .glow {
-        animation: glow 2s ease-in-out infinite alternate;
-      }
-      @keyframes glow {
-        from {
-          text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff69b4, 0 0 20px #ff69b4;
-        }
-        to {
-          text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4, 0 0 30px #ff69b4, 0 0 40px #ff69b4;
-        }
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="bg-pink-50 font-sans leading-relaxed tracking-wide overflow-x-hidden">
+<body class="bg-gray-50 text-gray-900 antialiased">
 
-  <!-- Continuous Heart Rain Animation -->
-  <div class="fixed inset-0 overflow-hidden z-0 pointer-events-none">
-    <template id="heart-template">
-      <div class="heart-rain text-pink-200 opacity-20" style="left: var(--left); font-size: var(--size); animation-duration: var(--duration); animation-delay: var(--delay);">❤</div>
-    </template>
-  </div>
-
-  <!-- Floating Background hearts -->
-  <div class="fixed inset-0 overflow-hidden z-0 pointer-events-none">
-    <div class="absolute top-10 left-20 text-pink-200 text-7xl opacity-20 float">❤</div>
-    <div class="absolute top-1/4 right-32 text-pink-200 text-8xl opacity-20 float" style="animation-delay: 1s;">❤</div>
-    <div class="absolute bottom-20 left-1/3 text-pink-200 text-8xl opacity-20 float" style="animation-delay: 2s;">❤</div>
-    <div class="absolute top-1/3 left-1/4 text-pink-200 text-9xl opacity-20 float" style="animation-delay: 3s;">❤</div>
-  </div>
-
-  <!-- Content -->
-  <div class="relative z-10">
-
-    <!-- Header -->
-    <header class="bg-gradient-to-r from-pink-500 to-red-400 text-white py-20 text-center shadow-lg relative overflow-hidden">
-      <!-- Animated floating hearts in header -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="heart-rain text-white opacity-10" style="--left: 10%; --size: 2rem; --duration: 15s; --delay: 0s;"></div>
-        <div class="heart-rain text-white opacity-15" style="--left: 20%; --size: 3rem; --duration: 18s; --delay: 2s;"></div>
-        <div class="heart-rain text-white opacity-10" style="--left: 30%; --size: 2.5rem; --duration: 20s; --delay: 4s;"></div>
-        <div class="heart-rain text-white opacity-15" style="--left: 70%; --size: 3.5rem; --duration: 17s; --delay: 1s;"></div>
-        <div class="heart-rain text-white opacity-10" style="--left: 85%; --size: 2rem; --duration: 19s; --delay: 3s;"></div>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center space-x-3">
+          <div class="h-10 w-10 rounded-md bg-gradient-to-r from-emerald-600 to-sky-600 flex items-center justify-center text-white font-bold">AP</div>
+          <div>
+            <div class="text-lg font-bold leading-tight">Army Public School</div>
+            <div class="text-xs text-gray-500 leading-tight">Excellence • Discipline • Integrity</div>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+          <a href="#about" class="hover:text-emerald-700">About</a>
+          <a href="#academics" class="hover:text-emerald-700">Academics</a>
+          <a href="#facilities" class="hover:text-emerald-700">Facilities</a>
+          <a href="#gallery" class="hover:text-emerald-700">Gallery</a>
+          <a href="#admissions" class="hover:text-emerald-700">Admissions</a>
+          <a href="#contact" class="hover:text-emerald-700">Contact</a>
+        </nav>
+        <button aria-label="Open Menu" data-menu-toggle class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      
-      <h1 class="text-5xl md:text-7xl font-bold mb-4 relative">
-        <span class="inline-block beat glow">Faizan Khalid </span> 
-        <span class="mx-2 beat glow" style="animation-delay: 0.2s;">❤</span> 
-        <span class="inline-block beat glow" style="animation-delay: 0.4s;">Zeeshan Amir  </span>
-      </h1>
-      <p class="text-2xl italic relative">"A love written in the stars"</p>
-    </header>
-
-    <!-- Main Section -->
-    <main class="container mx-auto px-6 py-16 space-y-24">
-
-      <!-- Love Letter -->
-      <section class="bg-white rounded-3xl shadow-xl p-10 space-y-6 max-w-4xl mx-auto hover:scale-[1.02] transition-transform duration-500 relative overflow-hidden">
-        <!-- Mini hearts floating up -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <div class="heart-rain text-pink-200 opacity-10" style="--left: 10%; --size: 1rem; --duration: 25s; --delay: 0s;"></div>
-          <div class="heart-rain text-pink-200 opacity-15" style="--left: 90%; --size: 1.5rem; --duration: 30s; --delay: 5s;"></div>
-        </div>
-        
-        <h2 class="text-4xl font-bold text-center text-pink-600 mb-6">My Dearest Love</h2>
-        <p class="text-lg text-gray-700">Every moment with you feels like a beautiful dream I never want to wake up from. Your smile brightens my darkest days, and your love gives me strength I never knew I had.</p>
-        <p class="text-lg text-gray-700">From our first meeting to every little moment we share, my heart has known that you are my destiny. The way you understand me without words, the way you care without being asked - these are the treasures of my life.</p>
-        <p class="text-2xl italic text-center text-pink-600 mt-8 glow">"In your arms, I've found my home. In your eyes, I've found my paradise."</p>
-      </section>
-
-      <!-- Photo & Text Section 1 -->
-      <section class="max-w-6xl mx-auto relative">
-        <!-- Floating mini hearts -->
-        <div class="absolute -left-10 top-1/3 text-pink-300 text-4xl opacity-30 float" style="animation-delay: 0.5s;">❤</div>
-        <div class="absolute -right-10 bottom-1/3 text-pink-300 text-5xl opacity-30 float" style="animation-delay: 1.5s;">❤</div>
-        
-        <div class="flex flex-col md:flex-row items-center gap-10">
-          <div class="bg-pink-100 rounded-3xl w-full md:w-1/2 h-96 overflow-hidden transform hover:scale-105 transition duration-500 relative">
-            <!-- Floating hearts on photo -->
-            <div class="absolute top-4 right-4 text-white text-2xl beat" style="animation-delay: 0.3s;">❤</div>
-            <div class="absolute bottom-4 left-4 text-white text-3xl beat" style="animation-delay: 0.6s;">❤</div>
-            <img src="pic1.png" alt="Our moment" class="w-full h-full object-cover">
-          </div>
-          <div class="w-full md:w-1/2 space-y-6">
-            <h3 class="text-3xl font-bold text-pink-600">The First Time We Met</h3>
-            <p class="text-lg text-gray-700">I still remember the way my heart skipped a beat when I first saw you. There was an instant connection that I couldn't explain, a feeling that this was meant to be.</p>
-            <p class="text-lg text-gray-700">Your eyes held a universe I wanted to explore, your smile was the sunrise after my longest night. That moment changed everything.</p>
-            <div class="text-pink-500 text-xl italic beat">"Fate brought us together, but love keeps us connected."</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Photo & Text Section 2 (reversed) -->
-      <section class="max-w-6xl mx-auto relative">
-        <!-- Floating mini hearts -->
-        <div class="absolute -left-10 top-1/4 text-pink-300 text-5xl opacity-30 float" style="animation-delay: 0.7s;">❤</div>
-        <div class="absolute -right-10 bottom-1/4 text-pink-300 text-4xl opacity-30 float" style="animation-delay: 1.2s;">❤</div>
-        
-        <div class="flex flex-col md:flex-row-reverse items-center gap-10">
-          <div class="bg-pink-100 w-full rounded-3xl md:w-1/2 h-96 overflow-hidden transform hover:scale-105 transition duration-500 relative">
-            <!-- Floating hearts on photo -->
-            <div class="absolute top-8 left-8 text-white text-3xl beat" style="animation-delay: 0.4s;">❤</div>
-            <div class="absolute bottom-8 right-8 text-white text-2xl beat" style="animation-delay: 0.8s;">❤</div>
-            <img src="pic2.png" alt="Special moment" class="w-full h-full object-cover">
-          </div>
-          <div class="w-full md:w-1/2 space-y-6">
-            <h3 class="text-3xl font-bold text-pink-600">Our First Adventure</h3>
-            <p class="text-lg text-gray-700">That day we spent together, exploring new places and creating memories, was when I realized how perfectly we fit together. Your laughter became my favorite sound.</p>
-            <p class="text-lg text-gray-700">Every adventure with you feels magical because you turn ordinary moments into extraordinary memories. With you, life is never dull.</p>
-            <div class="text-pink-500 text-xl italic beat">"With you, every day is a new adventure worth cherishing."</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Photo & Text Section 3 -->
-      <section class="max-w-6xl mx-auto relative">
-        <!-- Floating mini hearts -->
-        <div class="absolute -left-10 bottom-1/3 text-pink-300 text-4xl opacity-30 float" style="animation-delay: 0.9s;">❤</div>
-        <div class="absolute -right-10 top-1/3 text-pink-300 text-5xl opacity-30 float" style="animation-delay: 1.1s;">❤</div>
-        
-        <div class="flex flex-col md:flex-row items-center gap-10">
-          <div class="bg-pink-100 w-full md:w-1/2 h-96 overflow-hidden transform hover:scale-105 transition duration-500 relative">
-            <!-- Floating hearts on photo -->
-            <div class="absolute top-8 left-8 text-white text-3xl beat" style="animation-delay: 0.5s;">❤</div>
-            <div class="absolute bottom-8 right-8 text-white text-3xl beat" style="animation-delay: 0.7s;">❤</div>
-            <img src="pic3.png" alt="Celebration" class="w-full h-full object-cover">
-          </div>
-          <div class="w-full md:w-1/2 space-y-6">
-            <h3 class="text-3xl font-bold text-pink-600">Our Special Celebration</h3>
-            <p class="text-lg text-gray-700">This photo captures one of our happiest moments together. The way you look at me makes me feel like the luckiest person in the world.</p>
-            <p class="text-lg text-gray-700">Your love has taught me the true meaning of happiness. In your arms, I've found my safe place, my comfort, and my greatest joy.</p>
-            <div class="text-pink-500 text-xl italic beat">"You are my today and all of my tomorrows."</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Journey Timeline -->
-      <section class="bg-white rounded-3xl shadow-xl p-10 space-y-10 max-w-5xl mx-auto hover:scale-[1.02] transition-transform duration-500 relative overflow-hidden">
-        <!-- Mini hearts floating up -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <div class="heart-rain text-pink-200 opacity-10" style="--left: 20%; --size: 1.2rem; --duration: 28s; --delay: 2s;"></div>
-          <div class="heart-rain text-pink-200 opacity-15" style="--left: 80%; --size: 1.8rem; --duration: 32s; --delay: 7s;"></div>
-        </div>
-        
-        <h2 class="text-4xl font-bold text-center text-pink-600 mb-6">Our Journey</h2>
-
-        <div class="space-y-8">
-          <div class="flex items-start space-x-6">
-            <div class="bg-pink-500 rounded-full h-10 w-10 flex items-center justify-center text-white text-xl beat">❤</div>
-            <div>
-              <h3 class="text-2xl font-semibold text-pink-700">The Day We Met</h3>
-              <p class="text-gray-500">24-june-2024</p>
-              <p class="text-gray-700 mt-2">The moment my life changed forever. I knew from that first glance that you were special.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start space-x-6">
-            <div class="bg-pink-500 rounded-full h-10 w-10 flex items-center justify-center text-white text-xl beat" style="animation-delay: 0.2s;">❤</div>
-            <div>
-              <h3 class="text-2xl font-semibold text-pink-700">Ring ceremony</h3>
-              <p class="text-gray-500">02-09-2024</p>
-              <p class="text-gray-700 mt-2">Nervous laughter, stolen glances, and the beginning of something beautiful.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start space-x-6">
-            <div class="bg-pink-500 rounded-full h-10 w-10 flex items-center justify-center text-white text-xl beat" style="animation-delay: 0.4s;">❤</div>
-            <div>
-              <h3 class="text-2xl font-semibold text-pink-700">The Day I Knew</h3>
-              <p class="text-gray-500">06-04-2025</p>
-              <p class="text-gray-700 mt-2">That moment when I realized I had fallen completely, hopelessly in love with you.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Future Together -->
-      <section class="bg-gradient-to-r from-pink-400 to-red-400 text-white rounded-3xl shadow-xl p-10 space-y-6 max-w-4xl mx-auto hover:scale-[1.02] transition-transform duration-500 relative overflow-hidden">
-        <!-- Floating hearts in future section -->
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <div class="heart-rain text-white opacity-15" style="--left: 15%; --size: 1.5rem; --duration: 20s; --delay: 0s;"></div>
-          <div class="heart-rain text-white opacity-15" style="--left: 85%; --size: 2rem; --duration: 25s; --delay: 3s;"></div>
-        </div>
-        
-        <h2 class="text-4xl font-bold text-center mb-6 glow">Our Future</h2>
-        <p class="text-xl">I dream of growing old with you, of building a life filled with love, laughter, and countless adventures.</p>
-        <p class="text-xl">Through all of life's ups and downs, I promise to stand by your side, to cherish you, and to love you more each day.</p>
-        <p class="text-2xl italic text-center glow">"All that you are is all that I'll ever need."</p>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gradient-to-r from-red-500 to-pink-500 text-white py-8 text-center mt-20 relative overflow-hidden">
-      <!-- Heart rain in footer -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="heart-rain text-white opacity-15" style="--left: 10%; --size: 1.2rem; --duration: 15s; --delay: 0s;"></div>
-        <div class="heart-rain text-white opacity-15" style="--left: 30%; --size: 1.5rem; --duration: 18s; --delay: 2s;"></div>
-        <div class="heart-rain text-white opacity-15" style="--left: 70%; --size: 1.8rem; --duration: 20s; --delay: 1s;"></div>
-        <div class="heart-rain text-white opacity-15" style="--left: 90%; --size: 1.3rem; --duration: 17s; --delay: 3s;"></div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-gray-200 bg-white">
+      <div class="px-4 py-3 grid grid-cols-2 gap-2 text-sm">
+        <a href="#about" class="py-2 px-3 rounded hover:bg-gray-100">About</a>
+        <a href="#academics" class="py-2 px-3 rounded hover:bg-gray-100">Academics</a>
+        <a href="#facilities" class="py-2 px-3 rounded hover:bg-gray-100">Facilities</a>
+        <a href="#gallery" class="py-2 px-3 rounded hover:bg-gray-100">Gallery</a>
+        <a href="#admissions" class="py-2 px-3 rounded hover:bg-gray-100">Admissions</a>
+        <a href="#contact" class="py-2 px-3 rounded hover:bg-gray-100">Contact</a>
       </div>
-      
-      <p class="text-xl relative">Made with Love for Zeeshan & Faizan</p>
-      <div class="flex justify-center mt-4 space-x-2 text-3xl relative">
-        <span class="beat glow">❤</span>
-        <span class="beat glow" style="animation-delay: 0.2s;">❤</span>
-        <span class="beat glow" style="animation-delay: 0.4s;">❤</span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-emerald-600 to-sky-600"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-white">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Army Public School</h1>
+        <p class="mt-4 text-lg sm:text-xl text-emerald-50">Nurturing leaders of tomorrow through academic excellence, character building, and holistic development.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#admissions" class="inline-flex items-center px-5 py-3 rounded-md bg-white text-emerald-700 font-semibold hover:bg-emerald-50">Admissions Open</a>
+          <a href="#about" class="inline-flex items-center px-5 py-3 rounded-md ring-1 ring-white/70 hover:bg-white/10">Learn More</a>
+        </div>
       </div>
-      <p class="mt-6 relative">Forever Yours</p>
-    </footer>
+    </div>
+  </section>
 
-  </div>
+  <!-- Notices -->
+  <section class="py-12 bg-white border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Notices & Announcements</h2>
+        <a href="#" class="text-sm text-emerald-700 hover:underline">View all</a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="p-5 rounded-lg border border-gray-200 hover:shadow-sm bg-white">
+          <div class="text-xs text-gray-500">Sep 27, 2025</div>
+          <h3 class="mt-1 font-semibold">Admissions for Session 2025-26 are open</h3>
+          <p class="mt-2 text-sm text-gray-600">Collect forms from the admin office or apply online via the Admissions section.</p>
+        </article>
+        <article class="p-5 rounded-lg border border-gray-200 hover:shadow-sm bg-white">
+          <div class="text-xs text-gray-500">Sep 20, 2025</div>
+          <h3 class="mt-1 font-semibold">Half-Yearly Examination Schedule</h3>
+          <p class="mt-2 text-sm text-gray-600">Download the timetable from the Academics section.</p>
+        </article>
+        <article class="p-5 rounded-lg border border-gray-200 hover:shadow-sm bg-white">
+          <div class="text-xs text-gray-500">Sep 15, 2025</div>
+          <h3 class="mt-1 font-semibold">Inter-House Sports Meet</h3>
+          <p class="mt-2 text-sm text-gray-600">Join us for a day of sportsmanship and team spirit on campus.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    // Generate continuous heart rain
-    document.addEventListener('DOMContentLoaded', function() {
-      const container = document.querySelector('.fixed.inset-0');
-      const template = document.getElementById('heart-template');
-      
-      // Create initial hearts
-      for (let i = 0; i < 15; i++) {
-        createHeart();
-      }
-      
-      // Create new hearts periodically
-      setInterval(createHeart, 1000);
-      
-      function createHeart() {
-        const heart = template.content.cloneNode(true);
-        const heartEl = heart.querySelector('.heart-rain');
-        
-        // Random properties
-        const left = Math.random() * 100;
-        const size = 1 + Math.random() * 3;
-        const duration = 10 + Math.random() * 15;
-        const delay = Math.random() * 5;
-        
-        heartEl.style.setProperty('--left', `${left}%`);
-        heartEl.style.setProperty('--size', `${size}rem`);
-        heartEl.style.setProperty('--duration', `${duration}s`);
-        heartEl.style.setProperty('--delay', `${delay}s`);
-        
-        container.appendChild(heart);
-      }
-    });
-  </script>
+  <!-- About -->
+  <section id="about" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-3xl font-bold">About Our School</h2>
+        <p class="mt-4 text-gray-600">Army Public School is committed to fostering academic excellence and strong values. Our experienced faculty, modern infrastructure, and focus on co-curricular activities ensure all-round development of every student.</p>
+        <ul class="mt-6 space-y-3 text-gray-700">
+          <li class="flex items-start"><span class="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-600"></span>Affiliated curriculum with strong foundation in STEM and Humanities</li>
+          <li class="flex items-start"><span class="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-600"></span>Focus on discipline, leadership, and community service</li>
+          <li class="flex items-start"><span class="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-600"></span>Safe campus with well-equipped classrooms and labs</li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <img src="pic1.png" alt="School campus" class="rounded-lg object-cover w-full h-56 sm:h-64">
+        <img src="pic2.png" alt="Students in activity" class="rounded-lg object-cover w-full h-56 sm:h-64">
+        <img src="pic3.png" alt="School event" class="rounded-lg object-cover w-full h-56 sm:h-64 col-span-2">
+      </div>
+    </div>
+  </section>
+
+  <!-- Academics -->
+  <section id="academics" class="py-16 bg-white border-t border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Academics</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <h3 class="font-semibold">Primary (Classes I–V)</h3>
+          <p class="mt-2 text-sm text-gray-600">Foundational learning with activity-based pedagogy and values education.</p>
+        </div>
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <h3 class="font-semibold">Middle (VI–VIII)</h3>
+          <p class="mt-2 text-sm text-gray-600">Skill-building, project work, and integrated learning across subjects.</p>
+        </div>
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <h3 class="font-semibold">Secondary & Sr. Secondary</h3>
+          <p class="mt-2 text-sm text-gray-600">Streams in Science, Commerce, Humanities with competitive exam support.</p>
+        </div>
+      </div>
+      <div class="mt-6 text-sm text-gray-600">Download syllabus and exam schedules from the Academics section.</div>
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section id="facilities" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Facilities</h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <div class="text-emerald-700 font-semibold">Science & Computer Labs</div>
+          <p class="mt-2 text-sm text-gray-600">Modern, well-equipped laboratories for practical learning.</p>
+        </div>
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <div class="text-emerald-700 font-semibold">Library & e-Resources</div>
+          <p class="mt-2 text-sm text-gray-600">Extensive collection with digital learning support.</p>
+        </div>
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <div class="text-emerald-700 font-semibold">Sports & NCC</div>
+          <p class="mt-2 text-sm text-gray-600">Playgrounds, indoor games, and leadership programs.</p>
+        </div>
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <div class="text-emerald-700 font-semibold">Health & Safety</div>
+          <p class="mt-2 text-sm text-gray-600">Medical room, CCTV, and secure campus environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-16 bg-white border-t border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Gallery</h2>
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+        <img src="pic1.png" alt="Campus view" class="gallery-image rounded-lg object-cover w-full h-40 sm:h-52 cursor-zoom-in">
+        <img src="pic2.png" alt="Students activity" class="gallery-image rounded-lg object-cover w-full h-40 sm:h-52 cursor-zoom-in">
+        <img src="pic3.png" alt="School event" class="gallery-image rounded-lg object-cover w-full h-40 sm:h-52 cursor-zoom-in">
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions -->
+  <section id="admissions" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="text-3xl font-bold">Admissions</h2>
+        <ol class="mt-6 space-y-4 text-gray-700 list-decimal list-inside">
+          <li>Collect application form from the school office or download online.</li>
+          <li>Submit filled form with required documents by the notified date.</li>
+          <li>Attend interaction/entrance (where applicable) and complete fee formalities.</li>
+        </ol>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#" class="inline-flex items-center px-5 py-2.5 rounded-md bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Download Prospectus</a>
+          <a href="#contact" class="inline-flex items-center px-5 py-2.5 rounded-md ring-1 ring-emerald-600 text-emerald-700 hover:bg-emerald-50">Contact Office</a>
+        </div>
+      </div>
+      <div class="p-6 rounded-lg border border-gray-200 bg-white">
+        <h3 class="font-semibold">Fee Structure (Indicative)</h3>
+        <div class="mt-4 grid grid-cols-2 gap-3 text-sm text-gray-700">
+          <div>Classes I–V</div>
+          <div class="text-right font-medium">₹ — / month</div>
+          <div>Classes VI–VIII</div>
+          <div class="text-right font-medium">₹ — / month</div>
+          <div>Classes IX–XII</div>
+          <div class="text-right font-medium">₹ — / month</div>
+        </div>
+        <div class="mt-3 text-xs text-gray-500">Note: Exact fees are notified annually.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 bg-white border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Contact Us</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6 text-sm">
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <div class="font-semibold text-emerald-700">Address</div>
+          <p class="mt-2 text-gray-700">Army Public School<br>Station/Cantonment, City, State - PIN</p>
+        </div>
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <div class="font-semibold text-emerald-700">Phone & Email</div>
+          <p class="mt-2 text-gray-700">+91-XXXXXXXXXX<br>info@aps.example.edu</p>
+        </div>
+        <div class="p-6 rounded-lg border border-gray-200 bg-white">
+          <div class="font-semibold text-emerald-700">Office Hours</div>
+          <p class="mt-2 text-gray-700">Mon–Fri: 8:00 AM – 2:00 PM<br>Sat: 8:00 AM – 12:00 PM</p>
+        </div>
+      </div>
+      <div class="mt-6 text-sm text-gray-600">Find us on maps: <a class="text-emerald-700 hover:underline" href="#">Open Map</a></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-gray-900 text-gray-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="text-white font-semibold">Army Public School</div>
+        <p class="mt-2 text-gray-400">Striving for excellence in academics and character.</p>
+      </div>
+      <div>
+        <div class="text-white font-semibold">Quick Links</div>
+        <ul class="mt-2 space-y-1">
+          <li><a href="#admissions" class="hover:text-white">Admissions</a></li>
+          <li><a href="#academics" class="hover:text-white">Academics</a></li>
+          <li><a href="#facilities" class="hover:text-white">Facilities</a></li>
+          <li><a href="#contact" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold">Connect</div>
+        <ul class="mt-2 space-y-1">
+          <li><a href="#" class="hover:text-white">Facebook</a></li>
+          <li><a href="#" class="hover:text-white">Instagram</a></li>
+          <li><a href="#" class="hover:text-white">X/Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-xs text-gray-500">© <span id="year"></span> Army Public School. All rights reserved.</div>
+  </footer>
+
 </body>
 </html>
